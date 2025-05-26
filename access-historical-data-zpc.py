@@ -20,10 +20,12 @@ key_secret = open("myapi-rmfin1.txt",'r').read().split()
 kite = KiteConnect(api_key=key_secret[0])
 kite.set_access_token(access_token)
 
-#get dump of all NSE instruments
+
 instrument_dump = kite.instruments("NSE")
 instrument_df = pd.DataFrame(instrument_dump)
-instrument_df.to_csv("NSE_Instruments_15052025.csv",index=False)
+instrument_df.to_csv("NSE_Instruments_2605202501.csv",index=False)
+
+
 
 
 def instrumentLookup(instrument_df,symbol):
@@ -33,14 +35,14 @@ def instrumentLookup(instrument_df,symbol):
     except:
         return -1
 
-
 def fetchOHLC(ticker,interval,duration):
     #extracts historical data and outputs in the form of dataframe
     instrument = instrumentLookup(instrument_df,ticker)
     data = pd.DataFrame(kite.historical_data(instrument,dt.date.today()-dt.timedelta(duration), dt.date.today(),interval))
+    print(data)
     data.set_index("date",inplace=True)
     return data
 
-instrumentLookup(instrument_df,"HDFCBANK")
-data = fetchOHLC("HDFCBANK","5minute",100)
-data.to_csv("HDFCBANK-DAILY-OHLC-100_15052025.csv",index=True)
+instrumentLookup(instrument_df,"RELIANCE")
+data = fetchOHLC("RELIANCE","5minute",100)
+data.to_csv("RELIANCE-5MINS-OHLC-100_26052025.csv",index=True)

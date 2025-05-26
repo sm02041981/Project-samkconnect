@@ -33,7 +33,9 @@ def sautologin():
     token = totp.now()
     pin.send_keys(token)
     driver.find_element(By.XPATH,'/html/body/div[1]/div/div[2]/div[1]/div[2]/div/div[2]/form/div[2]/button').click()
-    time.sleep(10)
+    time.sleep(20)
+    print("hello buddy", driver.current_url)
+    
     request_token=driver.current_url.split('request_token=')[1][:32]
     with open('request_token.txt', 'w') as the_file:
         the_file.write(request_token)
