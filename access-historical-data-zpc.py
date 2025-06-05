@@ -26,8 +26,6 @@ instrument_df = pd.DataFrame(instrument_dump)
 instrument_df.to_csv("NSE_Instruments_2605202501.csv",index=False)
 
 
-
-
 def instrumentLookup(instrument_df,symbol):
     #Looks up instrument token for a given script from instrument dump
     try:
