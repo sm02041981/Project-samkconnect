@@ -24,7 +24,7 @@ kite.set_access_token(access_token)
 #get instrument dump 
 instrument_dump = kite.instruments("NSE")
 instrument_df = pd.DataFrame(instrument_dump)
-instrument_df.to_csv("NSE_Instruments_2605202501.csv",index=False)
+instrument_df.to_csv("NSE_Instruments_1206202501.csv",index=False)
 
 
 
@@ -32,7 +32,9 @@ instrument_df.to_csv("NSE_Instruments_2605202501.csv",index=False)
 def instrumentLookup(instrument_df,symbol):
     #Looks up instrument token for a given script from instrument dump
     try:
+        print(symbol) 
         return instrument_df[instrument_df.tradingsymbol==symbol].instrument_token.values[0]
+
     except:
         return -1
 
@@ -42,6 +44,7 @@ def fetchOHLC(ticker,inception_date,interval):
     """extracts historical data and outputs in the form of dataframe
        inception date string format - dd-mm-yyyy"""
     instrument = instrumentLookup(instrument_df,ticker)
+    print("Instrument Token:", instrument)
     from_date = dt.datetime.strptime(inception_date, '%d-%m-%Y')
     to_date = dt.date.today()
     data = pd.DataFrame(columns=['date', 'open', 'high', 'low', 'close', 'volume'])
@@ -53,12 +56,13 @@ def fetchOHLC(ticker,inception_date,interval):
             to_date = from_date + dt.timedelta(100)
             data = data._append(pd.DataFrame(kite.historical_data(instrument,from_date,to_date,interval)),ignore_index=True)
             from_date = to_date
-            time.sleep(1)
+            time.sleep(2)
     data.set_index("date",inplace=True)
     return data
 
 
 # Example usage & fetching data by calling fetchOHLC function 
-instrumentLookup(instrument_df,"RELIANCE")
-data = fetchOHLC("RELIANCE","03-01-2000","5minute")
-data.to_csv("RELIANCE-5MINS-OHLC-Jan2000_26052025.csv",index=True)
+abc=instrumentLookup(instrument_df,"NIFTY 50")
+print(abc)
+data = fetchOHLC("NIFTY 50","03-01-2000","5minute")
+data.to_csv("NIFTY50-5MINS-OHLC-Jan1990_12062025.csv",index=True)

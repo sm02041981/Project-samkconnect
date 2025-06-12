@@ -41,6 +41,6 @@ def fetchOHLC(ticker,interval,duration):
     data.set_index("date",inplace=True)
     return data
 
-instrumentLookup(instrument_df,"RELIANCE")
-data = fetchOHLC("RELIANCE","5minute",100)
-data.to_csv("RELIANCE-5MINS-OHLC-100_26052025.csv",index=True)
+instrumentLookup(instrument_df,"NIFTY 50")
+data = fetchOHLC("NIFTY 50","5minute",100)
+data.to_csv("NIFTY 50-5MINS-OHLC-100_26052025.csv",index=True)
