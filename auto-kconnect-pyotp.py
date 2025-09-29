@@ -10,7 +10,6 @@ enabled TOTP via google authenticator on my iphone
 """
 Zerodha kiteconnect automated authentication
 
-@author: Mayank Rasu (http://rasuquant.com/wp/)
 """
 
 from kiteconnect import KiteConnect
@@ -28,13 +27,15 @@ def sautologin():
     token_path = "myapi-rmfin1.txt"
     key_secret = open(token_path,'r').read().split()
     kite = KiteConnect(api_key=key_secret[0])
-    service = webdriver.chrome.service.Service('./chromedriver')
+    service = webdriver.chrome.service.Service("D:\\Sam-AlgoQuant\\Project-samkconnect\\chromedriver")
     service.start()
     options = webdriver.ChromeOptions()
     options.add_argument('--headless')
     options = options.to_capabilities()
     options = Options()
-    driver = webdriver.Remote(service.service_url, options=options)
+    
+    driver = webdriver.Chrome(options=options)
+    
     driver.get(kite.login_url())
     driver.implicitly_wait(15)
     username = driver.find_element(By.XPATH,'/html/body/div[1]/div/div[2]/div[1]/div/div/div[2]/form/div[1]/input')

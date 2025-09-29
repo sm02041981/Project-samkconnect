@@ -56,7 +56,7 @@ def fetchOHLC(ticker,inception_date,interval):
             to_date = from_date + dt.timedelta(100)
             data = data._append(pd.DataFrame(kite.historical_data(instrument,from_date,to_date,interval)),ignore_index=True)
             from_date = to_date
-            time.sleep(2)
+            time.sleep(1)
     data.set_index("date",inplace=True)
     return data
 
@@ -64,5 +64,5 @@ def fetchOHLC(ticker,inception_date,interval):
 # Example usage & fetching data by calling fetchOHLC function 
 abc=instrumentLookup(instrument_df,"NIFTY 50")
 print(abc)
-data = fetchOHLC("NIFTY 50","03-01-2000","5minute")
-data.to_csv("NIFTY50-5MINS-OHLC-Jan1990_12062025.csv",index=True)
+data = fetchOHLC("NIFTY 50","03-01-2000","day")
+data.to_csv("NIFTY50-day-OHLC-Jan2000_14082025.csv",index=True)
