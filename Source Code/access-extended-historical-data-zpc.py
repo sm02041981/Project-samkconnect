@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-@author: Sam-26-05-2025
+@author: Sam-12-11-2025
+This is the 2nd program to run after auto-kconnect-pyotp.py
 This is the program to access historical data from zerodha using loop so we get extended data, 
 as of now I will save the data in csv files.
 So we are fetching NSE instrument dump and then fetching particular symbol dump
@@ -13,19 +14,18 @@ import datetime as dt
 import pandas as pd
 import time
 
-cwd = os.chdir("D:\\Sam-AlgoQuant\\Project-samkconnect")
+cwd = os.chdir("D:\\Sam-Algo-Nov25\\Project-samkconnect")
 
 #generate trading session
-access_token = open("access_token.txt",'r').read()
-key_secret = open("myapi-rmfin1.txt",'r').read().split()
+access_token = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\access_token.txt",'r').read()
+key_secret = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\myapi-rmfin1.txt",'r').read().split()
 kite = KiteConnect(api_key=key_secret[0])
 kite.set_access_token(access_token)
 
 #get instrument dump 
 instrument_dump = kite.instruments("NSE")
 instrument_df = pd.DataFrame(instrument_dump)
-instrument_df.to_csv("NSE_Instruments_1206202501.csv",index=False)
-
+instrument_df.to_csv("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Source Data\\NSE_Instruments_1211202502.csv",index=False)
 
 
 # This function looks up the instrument token for a given script from the instrument dump
@@ -65,4 +65,4 @@ def fetchOHLC(ticker,inception_date,interval):
 abc=instrumentLookup(instrument_df,"NIFTY 50")
 print(abc)
 data = fetchOHLC("NIFTY 50","03-01-2000","day")
-data.to_csv("NIFTY50-day-OHLC-Jan2000_14082025.csv",index=True)
+data.to_csv("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Source Data\\NIFTY50-day-OHLC-Jan2000_12112025.csv",index=True)
