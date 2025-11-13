@@ -236,16 +236,51 @@ def main():
         return
 
     timeframes = ["5minute", "15minute", "hour", "day"]
-    inception_date = "01-01-1990"
 
     for symbol in nifty_200_symbols:
         for timeframe in timeframes:
-            logging.info(f"Fetching data for {symbol} with timeframe {timeframe}")
+            filename = f"{symbol}-{timeframe}-OHLC.csv"
+            inception_date = "01-01-1990"
+            last_date = None
+            file_exists = os.path.exists(filename)
+
+            if file_exists:
+                try:
+                    existing_df = pd.read_csv(filename)
+                    if not existing_df.empty:
+                        last_date_str = existing_df['date'].iloc[-1]
+                        last_date = pd.to_datetime(last_date_str)
+
+                        if timeframe == 'day':
+                            inception_date = (last_date.date() + dt.timedelta(days=1)).strftime('%d-%m-%Y')
+                        else:
+                            inception_date = last_date.date().strftime('%d-%m-%Y')
+
+                        logging.info(f"File exists for {symbol}-{timeframe}. Last entry: {last_date}. Fetching new data from {inception_date}")
+                except (pd.errors.EmptyDataError, KeyError, IndexError, FileNotFoundError):
+                    logging.warning(f"Could not read last date from {filename}. Re-downloading all data.")
+                    file_exists = False
+
+            logging.info(f"Fetching data for {symbol} with timeframe {timeframe} from {inception_date}")
             data = fetchOHLC(kite, symbol, inception_date, timeframe, instrument_df)
+
             if data is not None and not data.empty:
-                filename = f"{symbol}-{timeframe}-OHLC.csv"
-                data.to_csv(filename)
-                logging.info(f"Saved data to {filename}")
+                if file_exists and last_date is not None:
+                    # The index is already datetime objects from kiteconnect (timezone-aware)
+                    data.index = pd.to_datetime(data.index)
+
+                    # Convert last_date to timezone-aware to match the data's index
+                    last_date_aware = last_date.tz_localize('Asia/Kolkata')
+                    new_data = data[data.index > last_date_aware]
+
+                    if not new_data.empty:
+                        new_data.to_csv(filename, mode='a', header=False)
+                        logging.info(f"Appended {len(new_data)} new records to {filename}")
+                    else:
+                        logging.info(f"No new data to append for {symbol}-{timeframe}.")
+                else:
+                    data.to_csv(filename)
+                    logging.info(f"Saved new data to {filename}")
 
 if __name__ == "__main__":
     main()
