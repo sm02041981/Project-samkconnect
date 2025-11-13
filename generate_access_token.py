@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
 """
+IGNORE THIS FILE AS WE HAVE BETTER PROGRAM NAMED: "generate-access-token-kconnect-pyotp.py"
+
+"""
+"""
 This script generates an access token for the Kite Connect API.
 """
 

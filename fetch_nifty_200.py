@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 """
+@Author: Sourabh Malhotra
+@Date: 12-Nov-2025
 This script fetches historical data for all Nifty 200 components from Zerodha's Kite Connect API
 and stores it in CSV files for different timeframes.
 """
@@ -209,8 +211,10 @@ def main():
     # 5. Copy the request token from the URL and paste it into the console.
     # 6. The script will generate an access token and save it to `access_token.txt`.
     try:
-        access_token = open("access_token.txt",'r').read()
-        key_secret = open("api_keys.txt",'r').read().split()
+        #access_token = open("access_token.txt",'r').read()
+        #key_secret = open("api_keys.txt",'r').read().split()
+        access_token = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\access_token.txt",'r').read()
+        key_secret = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\myapi-rmfin1.txt",'r').read().split()
     except FileNotFoundError as e:
         logging.error(f"Error reading credentials: {e}. Please ensure 'access_token.txt' and 'api_keys.txt' are present.")
         return

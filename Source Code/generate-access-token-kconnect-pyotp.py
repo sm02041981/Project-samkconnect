@@ -1,5 +1,5 @@
 """
-This is the 1st program to run
+This is the 1st program to run to generate access token automatically using TOTP.
 Final Program created on 12th Nov and it is to generate request & Access token automatically using TOTP
 @author: Sourabh Malhotra
 @date: 12-Nov-25
