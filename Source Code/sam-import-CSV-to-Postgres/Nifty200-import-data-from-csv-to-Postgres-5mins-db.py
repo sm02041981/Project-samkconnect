@@ -1,12 +1,14 @@
+"""This is program is to import all CSV files 5mins data and insert that to postgresql database
+"""
 import os
 import pandas as pd
 from sqlalchemy import create_engine, text
 
 # Database details
-DB_URL = "postgresql+psycopg2://postgres:admin1234@localhost/sam_market_data"
+DB_URL = "postgresql+psycopg2://postgres:admin@localhost/sam_market_data?sslmode=disable"
 SCHEMA_NAME = "Nifty200_Data"
-TABLE_NAME = "Nifty200_5mins"
-CSV_FOLDER = r"D:\\Sam-Algo-Nov25\\Project-samkconnect\\Source Data\\Nifty-200-5minutes"
+TABLE_NAME = "Nifty200_5minutes"
+CSV_FOLDER = r"D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Source Data\\Nifty-200-5minutes"
 
 # Create engine
 engine = create_engine(DB_URL)

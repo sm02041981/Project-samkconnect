@@ -2,9 +2,9 @@ import psycopg2
 
 # Define connection parameters
 conn = psycopg2.connect(
-    dbname="nifty_data",
+    dbname="sam_market_data",
     user="Postgres",
-    password="Sammac@81",
+    password="admin",
     host="localhost",
     port="5432"
 )
