@@ -1,0 +1,68 @@
+# India Market Daily Note — {{ date }}
+*Prepared by: {{Sourabh_Malhotra}} — {{RMFA}}*
+
+---
+
+## 1. Market summary
+
+**Headline view:**  
+{{ headline_view }}
+
+**Index performance:**
+
+| Index                | Open   | High   | Low    | Close  | % Chg |
+|----------------------|--------|--------|--------|--------|------:|
+{% for key, idx in indices.items() -%}
+| {{ key }} | {{ idx.open }} | {{ idx.high }} | {{ idx.low }} | {{ idx.close }} | {{ idx.pct_chg }} |
+{% endfor %}
+
+---
+
+## 2. Intraday price action
+
+### Nifty 50
+{{ nifty_intraday }}
+
+### Bank Nifty
+{{ banknifty_intraday }}
+
+### Sensex
+{{ sensex_intraday }}
+
+---
+
+## 3. Flows & breadth
+
+**FII/DII flows (₹ crore):**
+
+- FII net: {{ flows.fii_net if flows else "N/A" }}
+- DII net: {{ flows.dii_net if flows else "N/A" }}
+
+**Breadth / other notes:**  
+{{ breadth_notes }}
+
+---
+
+## 4. Key triggers & macro drivers
+
+{{ triggers_section }}
+
+---
+
+## 5. Technical levels to watch (tomorrow)
+
+{{ technical_levels_section }}
+
+---
+
+## 6. Analyst outlook for tomorrow
+
+{{ outlook_section }}
+
+---
+
+## 7. Trade ideas (tactical)
+
+{{ trade_ideas_section }}
+
+---

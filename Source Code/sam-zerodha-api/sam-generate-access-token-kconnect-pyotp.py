@@ -27,13 +27,15 @@ from selenium.common.exceptions import StaleElementReferenceException
 from time import sleep
 
 
-cwd = os.chdir("D:\\Sam-Algo-Nov25\\Project-samkconnect")
+cwd = os.chdir("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config")
+
+
 
 def sautologin():
-    token_path = "D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\myapi-rmfin1.txt"
+    token_path = "D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\myapi-rmfin1.txt"
     key_secret = open(token_path,'r').read().split()
     kite = KiteConnect(api_key=key_secret[0])
-    service = webdriver.chrome.service.Service("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\chromedriver")
+    service = webdriver.chrome.service.Service("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\chromedriver")
     service.start()
     options = webdriver.ChromeOptions()
     options.add_argument('--headless')
@@ -99,18 +101,18 @@ def sautologin():
 
     #deriving request token from redirected url after successful login
     request_token=driver.current_url.split('request_token=')[1][:32]
-    with open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\request_token.txt", 'w') as the_file:
+    with open("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\request_token.txt", 'w') as the_file:
         the_file.write(request_token)
     driver.quit()
 
 sautologin()
 
 #generating and storing access token - valid till 6 am the next day
-request_token = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\request_token.txt",'r').read()
-key_secret = open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\myapi-rmfin1.txt",'r').read().split()
+request_token = open("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\request_token.txt",'r').read()
+key_secret = open("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\myapi-rmfin1.txt",'r').read().split()
 kite = KiteConnect(api_key=key_secret[0])
 data = kite.generate_session(request_token, api_secret=key_secret[1])
-with open("D:\\Sam-Algo-Nov25\\Project-samkconnect\\Sam Config\\access_token.txt", 'w') as file:
+with open("D:\\Sam-AlgoQuant\\Project-samkconnect-Dec25\\Sam Config\\access_token.txt", 'w') as file:
         file.write(data["access_token"])    
 print("Access token generated and stored successfully.", data["access_token"])
 # KiteConnect instance with access token
