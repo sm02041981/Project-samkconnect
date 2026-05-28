@@ -286,6 +286,44 @@ def calculate_metrics(trades, equity_curve):
     print(f"Net Profit           : ₹ {net_profit:.2f}")
     print("="*50 + "\n")
 
+    # Save summary to CSV
+    start_date_str = equity_df.index[0].strftime("%Y-%m-%d")
+    end_date_str = equity_df.index[-1].strftime("%Y-%m-%d")
+
+    summary_data = {
+        "Start Date": start_date_str,
+        "End Date": end_date_str,
+        "Total Trades": total_trades,
+        "Win Rate (%)": round(win_rate, 2),
+        "Average Win (₹)": round(avg_win, 2),
+        "Average Loss (₹)": round(avg_loss, 2),
+        "Biggest Win (₹)": round(biggest_win, 2),
+        "Biggest Loss (₹)": round(biggest_loss, 2),
+        "Profit Factor": round(profit_factor, 2) if not np.isinf(profit_factor) else "Infinity",
+        "Expectancy (₹)": round(expectancy, 2),
+        "Sharpe Ratio": round(sharpe_ratio, 2),
+        "Sortino Ratio": round(sortino_ratio, 2),
+        "Max Drawdown (%)": round(max_drawdown, 2),
+        "Average Drawdown (%)": round(avg_drawdown, 2),
+        "Recovery Factor": round(recovery_factor, 2) if not np.isinf(recovery_factor) else "Infinity",
+        "Ulcer Index": round(ulcer_index, 2),
+        "Avg Holding Time (mins)": round(avg_holding_time, 2),
+        "Market Exposure (%)": round(exposure_pct, 2),
+        "Trade Frequency (trades/week)": round(trade_frequency, 2),
+        "Starting Equity (₹)": round(equity_df["Equity"].iloc[0], 2),
+        "Ending Equity (₹)": round(equity_df["Equity"].iloc[-1], 2),
+        "Net Profit (₹)": round(net_profit, 2)
+    }
+
+    csv_filename = f"backtest_summary_{start_date_str}_to_{end_date_str}.csv"
+    summary_df = pd.DataFrame([summary_data])
+
+    try:
+        summary_df.to_csv(csv_filename, index=False)
+        logging.info(f"Consolidated backtest summary successfully saved to {csv_filename}")
+    except Exception as e:
+        logging.error(f"Failed to save CSV summary: {e}")
+
 
 if __name__ == "__main__":
     # Test for 1 year range.
