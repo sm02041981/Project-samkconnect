@@ -253,7 +253,7 @@ def main():
 
     while True:
         try:
-            if is_market_open():
+            #if is_market_open():
                 logging.info("Fetching data and evaluating strategy...")
 
                 # Fetch recent historical data (e.g. 5 days to ensure enough data points for EMA-200)
@@ -265,7 +265,7 @@ def main():
                 df_1m = prep_data(data_1m)
                 df_5m = prep_data(data_5m)
                 df_15m = prep_data(data_15m)
-
+                
                 # Generate signal
                 signal = generate_signal(df_5m, df_1m, df_15m)
 
@@ -275,11 +275,11 @@ def main():
                 else:
                     logging.info("No signal generated at this time.")
 
-            else:
-                logging.info("Market is closed. Waiting...")
+            #else:
+            #    logging.info("Market is closed. Waiting...")
 
-            # Sleep for exactly 1 minute to check again.
-            time.sleep(60)
+            ## Sleep for exactly 1 minute to check again.
+            #time.sleep(60)
 
         except KeyboardInterrupt:
             logging.info("Execution stopped by user.")

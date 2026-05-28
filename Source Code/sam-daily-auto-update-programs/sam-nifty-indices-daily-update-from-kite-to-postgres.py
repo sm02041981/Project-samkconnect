@@ -113,6 +113,7 @@ def update_index_data():
                 continue
 
             new_data.reset_index(inplace=True)
+            
             new_data['Symbol'] = symbol
             # Ensure 'date' is proper datetime
             new_data['date'] = pd.to_datetime(new_data['date']).dt.tz_localize(None)
